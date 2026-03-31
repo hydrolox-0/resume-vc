@@ -15,7 +15,10 @@ export default function AppRouter() {
         path="/resumes/:resumeId/branches/:branchId"
         element={<EditorPage />}
       />
-      <Route path="/resumes/:resumeId/history" element={<BranchHistoryPage />} />
+      <Route
+        path="/resumes/:resumeId/history"
+        element={<BranchHistoryPage />}
+      />
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );

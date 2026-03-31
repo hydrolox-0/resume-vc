@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { createBranchHandler, listBranchCommitsHandler } from "../controllers/branchController.js";
+import {
+  createBranchHandler,
+  listBranchCommitsHandler,
+} from "../controllers/branchController.js";
 
 const branchRoutes = Router();
 

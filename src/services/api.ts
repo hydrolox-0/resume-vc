@@ -10,7 +10,8 @@ import type {
   ResumeTreeResponse,
 } from "../types/domain";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -21,12 +22,16 @@ export async function getResumes(): Promise<Resume[]> {
   return res.data;
 }
 
-export async function createResume(title: string): Promise<CreateResumeResponse> {
+export async function createResume(
+  title: string,
+): Promise<CreateResumeResponse> {
   const res = await api.post<CreateResumeResponse>("/resumes", { title });
   return res.data;
 }
 
-export async function getResumeDetails(resumeId: string): Promise<ResumeDetailsResponse> {
+export async function getResumeDetails(
+  resumeId: string,
+): Promise<ResumeDetailsResponse> {
   const res = await api.get<ResumeDetailsResponse>(`/resumes/${resumeId}`);
   return res.data;
 }
@@ -60,7 +65,9 @@ export async function createCommit(input: {
   return res.data;
 }
 
-export async function getResumeTree(resumeId: string): Promise<ResumeTreeResponse> {
+export async function getResumeTree(
+  resumeId: string,
+): Promise<ResumeTreeResponse> {
   const res = await api.get<ResumeTreeResponse>(`/resumes/${resumeId}/tree`);
   return res.data;
 }

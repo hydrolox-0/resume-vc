@@ -1,12 +1,17 @@
-import './App.css';
-import { BrowserRouter } from 'react-router-dom';
-import AppRouter from './components/layout/AppRouter';
+import "./App.css";
+import { BrowserRouter } from "react-router-dom";
+import AppRouter from "./components/layout/AppRouter";
+import { ThemeProvider } from "./context/ThemeContext";
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRouter />
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <div className="min-h-screen bg-background text-foreground">
+          <AppRouter />
+        </div>
+      </BrowserRouter>
+    </ThemeProvider>
   );
 }
 

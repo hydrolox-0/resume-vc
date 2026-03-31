@@ -5,7 +5,10 @@ type CommitGraphProps = {
   onSelectCommit: (commitId: string, branchId: string) => void;
 };
 
-export default function CommitGraph({ commits, onSelectCommit }: CommitGraphProps) {
+export default function CommitGraph({
+  commits,
+  onSelectCommit,
+}: CommitGraphProps) {
   const branchOrder: string[] = [];
   const branchToLane = new Map<string, number>();
   const parentById = new Map<string, string | null>();
@@ -48,12 +51,16 @@ export default function CommitGraph({ commits, onSelectCommit }: CommitGraphProp
   });
 
   const nodeById = new Map(positionedNodes.map((n) => [n.id, n]));
-  const graphWidth = pad * 2 + Math.max(1, branchOrder.length) * laneGap + nodeWidth;
-  const maxDepth = positionedNodes.reduce((max, n) => Math.max(max, getDepth(n.id)), 0);
+  const graphWidth =
+    pad * 2 + Math.max(1, branchOrder.length) * laneGap + nodeWidth;
+  const maxDepth = positionedNodes.reduce(
+    (max, n) => Math.max(max, getDepth(n.id)),
+    0,
+  );
   const graphHeight = pad * 2 + (maxDepth + 1) * rowGap + nodeHeight;
 
   return (
-    <div className="mb-8 p-4 bg-white border overflow-auto">
+    <div className="overflow-auto">
       <svg
         width={graphWidth}
         height={graphHeight}
@@ -76,7 +83,7 @@ export default function CommitGraph({ commits, onSelectCommit }: CommitGraphProp
               key={`${parent.id}-${n.id}`}
               d={`M ${startX} ${startY} C ${startX} ${midY}, ${endX} ${midY}, ${endX} ${endY}`}
               fill="none"
-              stroke="#6b7280"
+              stroke="var(--muted-foreground)"
               strokeWidth="2"
             />
           );
@@ -84,7 +91,8 @@ export default function CommitGraph({ commits, onSelectCommit }: CommitGraphProp
 
         {positionedNodes.map((n) => {
           const preview = (n.content || "").replace(/\s+/g, " ").trim();
-          const previewShort = preview.slice(0, 30) + (preview.length > 30 ? "..." : "");
+          const previewShort =
+            preview.slice(0, 30) + (preview.length > 30 ? "..." : "");
 
           return (
             <g
@@ -97,15 +105,16 @@ export default function CommitGraph({ commits, onSelectCommit }: CommitGraphProp
                 width={nodeWidth}
                 height={nodeHeight}
                 rx="10"
-                fill="#ffffff"
-                stroke="#1f2937"
+                fill="var(--card)"
+                stroke="var(--border)"
                 strokeWidth="1.5"
+                className="transition-colors"
               />
-              <circle cx="14" cy="14" r="5" fill="#2563eb" />
+              <circle cx="14" cy="14" r="5" fill="var(--primary)" />
               <text
                 x="26"
                 y="18"
-                fill="#111827"
+                fill="var(--foreground)"
                 fontSize="11"
                 fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
                 fontWeight="700"
@@ -115,7 +124,7 @@ export default function CommitGraph({ commits, onSelectCommit }: CommitGraphProp
               <text
                 x="10"
                 y="40"
-                fill="#374151"
+                fill="var(--muted-foreground)"
                 fontSize="11"
                 fontFamily="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif"
               >

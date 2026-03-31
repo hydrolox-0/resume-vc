@@ -1,5 +1,8 @@
 import { Router } from "express";
-import { createCommitHandler, getCommitHandler } from "../controllers/commitController.js";
+import {
+  createCommitHandler,
+  getCommitHandler,
+} from "../controllers/commitController.js";
 
 const commitRoutes = Router();
 

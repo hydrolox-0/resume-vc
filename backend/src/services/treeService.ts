@@ -23,12 +23,21 @@ export async function getResumeTree(resumeId: string) {
   });
 
   // Maintained for backward compatibility with existing clients.
-  const buildTextNode = (node: any, prefix: string, isTail: boolean): string => {
-    let str = prefix + (isTail ? "└── " : "├── ") + node.id.substring(0, 8) + "\n";
+  const buildTextNode = (
+    node: any,
+    prefix: string,
+    isTail: boolean,
+  ): string => {
+    let str =
+      prefix + (isTail ? "└── " : "├── ") + node.id.substring(0, 8) + "\n";
     const children = node.children || [];
 
     for (let i = 0; i < children.length - 1; i += 1) {
-      str += buildTextNode(children[i], prefix + (isTail ? "    " : "│   "), false);
+      str += buildTextNode(
+        children[i],
+        prefix + (isTail ? "    " : "│   "),
+        false,
+      );
     }
     if (children.length > 0) {
       str += buildTextNode(

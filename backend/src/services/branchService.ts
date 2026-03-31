@@ -44,7 +44,8 @@ export async function getBranchCommits(branchId: string) {
     [branchId],
   );
 
-  const headCommitId = latestCommitRes.rows[0]?.id ?? branchRes.rows[0].start_commit_id;
+  const headCommitId =
+    latestCommitRes.rows[0]?.id ?? branchRes.rows[0].start_commit_id;
   if (!headCommitId) {
     return [];
   }

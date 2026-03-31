@@ -20,7 +20,9 @@ export async function createCommit(input: {
 }
 
 export async function getCommitById(commitId: string) {
-  const result = await pool.query("SELECT * FROM commits WHERE id = $1", [commitId]);
+  const result = await pool.query("SELECT * FROM commits WHERE id = $1", [
+    commitId,
+  ]);
   if (result.rows.length === 0) {
     throw new ApiError(404, "Commit not found");
   }

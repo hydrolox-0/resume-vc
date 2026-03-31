@@ -1,5 +1,9 @@
 import type { Request, Response } from "express";
-import { createResume, getResumeWithBranches, listResumes } from "../services/resumeService.js";
+import {
+  createResume,
+  getResumeWithBranches,
+  listResumes,
+} from "../services/resumeService.js";
 import { getResumeTree } from "../services/treeService.js";
 import { ApiError } from "../utils/ApiError.js";
 
@@ -21,7 +25,10 @@ export async function listResumesHandler(_req: Request, res: Response) {
   }
 }
 
-export async function getResumeHandler(req: Request<{ id: string }>, res: Response) {
+export async function getResumeHandler(
+  req: Request<{ id: string }>,
+  res: Response,
+) {
   try {
     const result = await getResumeWithBranches(req.params.id);
     res.json(result);
@@ -33,7 +40,10 @@ export async function getResumeHandler(req: Request<{ id: string }>, res: Respon
   }
 }
 
-export async function getResumeTreeHandler(req: Request<{ id: string }>, res: Response) {
+export async function getResumeTreeHandler(
+  req: Request<{ id: string }>,
+  res: Response,
+) {
   try {
     const result = await getResumeTree(req.params.id);
     res.json(result);
